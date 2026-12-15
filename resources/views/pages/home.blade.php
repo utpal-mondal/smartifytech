@@ -107,7 +107,11 @@
 @endphp
 <link rel="stylesheet" href="{{ asset('css/brands.css') }}">
 
-<section class="brands brands--light" aria-label="Our brands">
+<section class="brands brands--light" aria-labelledby="brands-title">
+    <div class="brands__inner">
+        <p class="brands__eyebrow">Trusted partners</p>
+        <h2 id="brands-title" class="brands__title">Brands we work with</h2>
+    </div>
     <div class="brands__marquee">
         <ul class="brands__track">
             @foreach([false, true] as $isCopy)
