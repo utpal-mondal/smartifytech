@@ -1,0 +1,24 @@
+/* ===== Brand logos section ===== */
+.brands{--logo-scale:1;padding:clamp(40px,6vw,80px) 20px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.brands--white{background:#fff;color:#0f172a}
+.brands--blue{background:linear-gradient(135deg,#0b3fb8 0%,#1a5cff 55%,#0a36a0 100%);color:#fff} /* use with svg-white logos */
+.brands--light{background:#f6f7fb;color:#0f172a;padding-block:clamp(28px,4vw,48px)}
+.brands__inner{max-width:1200px;margin:0 auto;text-align:center}
+.brands__eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.brands__title{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.01em}
+.brands__grid{--cols:6;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;row-gap:clamp(28px,4vw,48px)}
+.brands--white .brands__grid{border-top:1px solid #e5e7eb;padding-top:clamp(28px,4vw,48px)}
+.brands__grid .brand{flex:0 0 calc(100% / var(--cols));padding:0 clamp(8px,1.5vw,20px);box-sizing:border-box}
+.brand{display:flex;align-items:center;justify-content:center;min-height:56px}
+.brand img{display:block;height:calc(var(--h) * var(--logo-scale));width:auto;max-width:100%;transition:transform .25s ease,opacity .25s ease}
+.brand:hover img{transform:scale(1.06)}
+/* marquee */
+.brands__marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.brands__track{list-style:none;margin:0;padding:0;display:flex;gap:64px;width:max-content;animation:brands-scroll 40s linear infinite}
+.brands__track .brand{flex:0 0 auto}
+.brands__marquee:hover .brands__track{animation-play-state:paused}
+@keyframes brands-scroll{to{transform:translateX(calc(-50% - 32px))}}
+@media (prefers-reduced-motion:reduce){.brands__track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}}
+@media (max-width:900px){.brands__grid{--cols:4}}
+@media (max-width:600px){.brands{--logo-scale:.8}.brands__grid{--cols:3}}
+@media (max-width:380px){.brands__grid{--cols:2}}

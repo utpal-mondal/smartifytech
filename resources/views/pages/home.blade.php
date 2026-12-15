@@ -89,6 +89,48 @@
     </div>
 </section>
 
+<!-- Brand Logos Section -->
+@php
+    $brandLogos = [
+        ['file' => 'nvidia',   'name' => 'NVIDIA',          'h' => '44.7px'],
+        ['file' => 'micron',   'name' => 'Micron',          'h' => '27.6px'],
+        ['file' => 'sandisk',  'name' => 'SanDisk',         'h' => '23.3px'],
+        ['file' => 'wd',       'name' => 'Western Digital', 'h' => '27.0px'],
+        ['file' => 'pny',      'name' => 'PNY',             'h' => '25.4px'],
+        ['file' => 'jbl',      'name' => 'JBL',             'h' => '39.1px'],
+        ['file' => 'samsung',  'name' => 'Samsung',         'h' => '20.8px'],
+        ['file' => 'canon',    'name' => 'Canon',           'h' => '24.1px'],
+        ['file' => 'fujifilm', 'name' => 'Fujifilm',        'h' => '21.7px'],
+        ['file' => 'lenovo',   'name' => 'Lenovo',          'h' => '30.2px'],
+        ['file' => 'bose',     'name' => 'Bose',            'h' => '18.4px'],
+    ];
+@endphp
+<link rel="stylesheet" href="{{ asset('css/brands.css') }}">
+
+<section class="brands brands--white" aria-labelledby="brands-title">
+    <div class="brands__inner">
+        <p class="brands__eyebrow">Trusted partners</p>
+        <h2 id="brands-title" class="brands__title">Brands we work with</h2>
+        <ul class="brands__grid">
+            @foreach($brandLogos as $logo)
+                <li class="brand"><img src="{{ asset('images/brands/svg-color/' . $logo['file'] . '.svg') }}" alt="{{ $logo['name'] }}" style="--h:{{ $logo['h'] }}" loading="lazy" decoding="async"></li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+
+<section class="brands brands--light" aria-label="Our brands">
+    <div class="brands__marquee">
+        <ul class="brands__track">
+            @foreach([false, true] as $isCopy)
+                @foreach($brandLogos as $logo)
+                    <li class="brand" @if($isCopy) aria-hidden="true" @endif><img src="{{ asset('images/brands/svg-color/' . $logo['file'] . '.svg') }}" alt="{{ $isCopy ? '' : $logo['name'] }}" style="--h:{{ $logo['h'] }}" loading="lazy" decoding="async"></li>
+                @endforeach
+            @endforeach
+        </ul>
+    </div>
+</section>
+
 <!-- Modern About Section -->
 <!-- <section class="about-section"> -->
 <section id="about-section" class="about-section">
