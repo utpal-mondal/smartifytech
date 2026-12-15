@@ -107,18 +107,6 @@
 @endphp
 <link rel="stylesheet" href="{{ asset('css/brands.css') }}">
 
-<section class="brands brands--white" aria-labelledby="brands-title">
-    <div class="brands__inner">
-        <p class="brands__eyebrow">Trusted partners</p>
-        <h2 id="brands-title" class="brands__title">Brands we work with</h2>
-        <ul class="brands__grid">
-            @foreach($brandLogos as $logo)
-                <li class="brand"><img src="{{ asset('images/brands/svg-color/' . $logo['file'] . '.svg') }}" alt="{{ $logo['name'] }}" style="--h:{{ $logo['h'] }}" loading="lazy" decoding="async"></li>
-            @endforeach
-        </ul>
-    </div>
-</section>
-
 <section class="brands brands--light" aria-label="Our brands">
     <div class="brands__marquee">
         <ul class="brands__track">
