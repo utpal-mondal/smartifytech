@@ -42,6 +42,12 @@
                 Enquiry
             </a>
 
+            <a href="{{ route('admin.mail-settings') }}"
+               class="block py-2 px-4
+               {{ request()->is('admin/mail-settings*') ? 'bg-blue-600 text-white' : 'text-gray-700' }}">
+                Mail Settings
+            </a>
+
         @endif
     </nav>
 

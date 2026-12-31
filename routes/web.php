@@ -12,6 +12,7 @@ use App\Http\Controllers\BannerController;
 use App\Http\Controllers\ChatHistoryController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\LocalizationController;
+use App\Http\Controllers\MailSettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -146,6 +147,12 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/enquiries', [EnquiryController::class, 'index'])
         ->name('admin.enquiries')->middleware('auth');
+
+    Route::get('/mail-settings', [MailSettingController::class, 'index'])
+        ->name('admin.mail-settings')->middleware('auth');
+
+    Route::post('/mail-settings', [MailSettingController::class, 'update'])
+        ->name('admin.mail-settings.update')->middleware('auth');
 
 });
 
